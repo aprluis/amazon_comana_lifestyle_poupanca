@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lifestyle & Poupança</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f4f6f8;
+      color: #333;
+    }
+    header {
+      background-color: #2c7a7b;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    nav {
+      background-color: #225e60;
+      padding: 10px;
+      text-align: center;
+    }
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    footer {
+      background-color: #2c7a7b;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+    button {
+      background-color: #2c7a7b;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Dicas de Lifestyle & Poupança</h1>
+  <p>Vive melhor, gasta menos e cria o teu estilo de vida inteligente</p>
+</header>
+
+<nav>
+  <a href="#">Início</a>
+  <a href="#poupanca">Poupança</a>
+  <a href="#lifestyle">Lifestyle</a>
+  <a href="#contacto">Contacto</a>
+</nav>
+
+<div class="container">
+
+  <div class="card">
+    <h2>💡 Dica de Poupança</h2>
+    <p>Compra produtos em promoção e usa comparadores de preços antes de comprar.</p>
+  </div>
+
+  <div class="card">
+    <h2>🌿 Dica de Lifestyle</h2>
+    <p>Cria uma rotina simples de manhã para aumentar produtividade e bem-estar.</p>
+  </div>
+
+  <div class="card">
+    <h2>✍️ Adicionar nova dica</h2>
+    <input type="text" id="titulo" placeholder="Título da dica">
+    <textarea id="conteudo" placeholder="Escreve a tua dica..."></textarea>
+    <button onclick="adicionarDica()">Publicar</button>
+  </div>
+
+  <div id="listaDicas"></div>
+
+</div>
+
+<footer>
+  <p>© 2026 Lifestyle & Poupança | Criado por ti</p>
+</footer>
+
+<script>
+function adicionarDica() {
+  const titulo = document.getElementById('titulo').value;
+  const conteudo = document.getElementById('conteudo').value;
+
+  if (titulo === '' || conteudo === '') {
+    alert('Preenche todos os campos!');
+    return;
+  }
+
+  const novaDica = document.createElement('div');
+  novaDica.classList.add('card');
+
+  novaDica.innerHTML = `<h3>${titulo}</h3><p>${conteudo}</p>`;
+
+  document.getElementById('listaDicas').prepend(novaDica);
+
+  document.getElementById('titulo').value = '';
+  document.getElementById('conteudo').value = '';
+}
+</script>
+
+</body>
+</html>
